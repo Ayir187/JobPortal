@@ -52,7 +52,14 @@ app.get("/api/db-test", async (req, res) => {
   }
 });
 
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`JobPortal server running on http://localhost:${PORT}`);
 });
+
+setInterval(async () => {
+  try {
+    await db.getConnection();
+  } catch {}
+}, 1000);
